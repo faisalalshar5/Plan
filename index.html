@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌴 BALI FINAL PLAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5ECD7;
+    --ocean: #1A5F7A;
+    --deep: #0D2B3E;
+    --coral: #E8724A;
+    --gold: #C9A84C;
+    --leaf: #3D7A5E;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Tajawal', sans-serif; background: var(--deep); color: var(--sand); min-height: 100vh; overflow-x: hidden; }
+
+  .hero {
+    background: linear-gradient(160deg, #0D2B3E 0%, #1A5F7A 50%, #0D2B3E 100%);
+    padding: 60px 20px 40px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-emoji { font-size: 48px; display: block; margin-bottom: 12px; animation: sway 3s ease-in-out infinite; }
+  @keyframes sway { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(32px,8vw,56px); font-weight: 900; color: var(--gold); letter-spacing: -1px; line-height: 1.1; }
+  .hero-dates { font-size: 18px; color: var(--sand); margin-top: 10px; opacity: .85; letter-spacing: 2px; }
+  .hero-budget { display: inline-block; margin-top: 20px; background: var(--coral); color: white; padding: 10px 28px; border-radius: 50px; font-size: 20px; font-weight: 700; }
+
+  .regions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 24px 16px; background: rgba(255,255,255,.04); }
+  .region-tag { padding: 8px 18px; border-radius: 50px; font-size: 13px; font-weight: 700; letter-spacing: .5px; }
+  .tag-ubud { background: var(--leaf); color: white; }
+  .tag-uluwatu { background: var(--ocean); color: white; }
+  .tag-canggu { background: var(--coral); color: white; }
+
+  .budget-section { background: rgba(255,255,255,.04); border: 1px solid rgba(201,168,76,.2); border-radius: 20px; margin: 20px 16px; padding: 24px; }
+  .budget-section h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); margin-bottom: 16px; text-align: center; }
+  .budget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .budget-item { background: rgba(255,255,255,.05); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .budget-item .label { font-size: 13px; color: rgba(245,236,215,.75); }
+  .budget-item .amount { font-size: 16px; font-weight: 700; color: var(--gold); }
+  .budget-total { grid-column: 1/-1; background: linear-gradient(135deg, var(--coral), #c05a35); border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+  .budget-total .label { font-size: 15px; font-weight: 700; color: white; }
+  .budget-total .amount { font-size: 20px; font-weight: 900; color: white; }
+
+  .days-container { padding: 0 16px 40px; }
+  .day-card { border-radius: 20px; margin-bottom: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); }
+  .day-header { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; }
+  .day-header-left { display: flex; align-items: center; gap: 12px; }
+  .day-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; opacity: .5; line-height: 1; }
+  .day-date { font-size: 11px; opacity: .65; letter-spacing: 1px; text-transform: uppercase; }
+  .day-title { font-size: 17px; font-weight: 700; line-height: 1.2; }
+  .day-cost { background: rgba(255,255,255,.15); padding: 6px 14px; border-radius: 50px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .chevron { font-size: 12px; opacity: .5; transition: transform .3s; margin-right: 6px; }
+  .day-card.open .chevron { transform: rotate(180deg); }
+  .day-body { display: none; padding: 0 20px 20px; border-top: 1px solid rgba(255,255,255,.08); }
+  .day-card.open .day-body { display: block; }
+
+  .activity { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.06); align-items: flex-start; }
+  .activity:last-child { border-bottom: none; }
+  .act-icon { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .act-content { flex: 1; }
+  .act-name { font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .act-sub { font-size: 12px; opacity: .6; margin-top: 3px; line-height: 1.5; }
+  .act-price { font-size: 13px; font-weight: 700; color: var(--gold); white-space: nowrap; padding-top: 3px; }
+
+  .map-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 7px;
+    background: rgba(201,168,76,.15);
+    border: 1px solid rgba(201,168,76,.35);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 20px;
+    transition: all .2s;
+  }
+  .map-link:hover, .map-link:active { background: var(--gold); color: var(--deep); }
+
+  .note { background: rgba(201,168,76,.1); border-right: 3px solid var(--gold); border-radius: 8px; padding: 10px 14px; margin: 10px 0 4px; font-size: 13px; color: rgba(245,236,215,.8); line-height: 1.6; }
+
+  .ubud .day-header { background: linear-gradient(135deg, #1e4d38, #2d6b4f); }
+  .uluwatu .day-header { background: linear-gradient(135deg, #0e3a52, #1A5F7A); }
+  .canggu .day-header { background: linear-gradient(135deg, #6b2d1a, #c05a35); }
+  .travel .day-header { background: linear-gradient(135deg, #2a2a2a, #444); }
+  .ubud .act-icon { background: rgba(61,122,94,.25); }
+  .uluwatu .act-icon { background: rgba(26,95,122,.25); }
+  .canggu .act-icon { background: rgba(232,114,74,.2); }
+  .travel .act-icon { background: rgba(100,100,100,.2); }
+
+  .sticky-bar { position: sticky; top: 0; z-index: 100; background: rgba(13,43,62,.95); backdrop-filter: blur(10px); padding: 10px 16px; display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid rgba(255,255,255,.08); -webkit-overflow-scrolling: touch; }
+  .sticky-bar::-webkit-scrollbar { display: none; }
+  .filter-btn { padding: 6px 16px; border-radius: 50px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: var(--sand); font-family: 'Tajawal', sans-serif; font-size: 13px; cursor: pointer; white-space: nowrap; transition: all .2s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--deep); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-emoji">🌴</span>
+  <h1>BALI FINAL PLAN</h1>
+  <div class="hero-dates">30 MAY → 11 JUNE 2025</div>
+  <div class="hero-budget">الميزانية: 5,500 – 5,700 ريال</div>
+</div>
+
+<div class="regions">
+  <span class="region-tag tag-ubud">🌿 Ubud · 30 May – 3 Jun (4 ليالي)</span>
+  <span class="region-tag tag-uluwatu">🌊 Uluwatu · 3–6 Jun (3 ليالي)</span>
+  <span class="region-tag tag-canggu">🏄 Canggu · 6–11 Jun (5 ليالي)</span>
+</div>
+
+<div class="budget-section">
+  <h2>💰 التوزيع النهائي</h2>
+  <div class="budget-grid">
+    <div class="budget-item"><span class="label">🏠 السكن</span><span class="amount">2,479</span></div>
+    <div class="budget-item"><span class="label">🎯 الأنشطة</span><span class="amount">535</span></div>
+    <div class="budget-item"><span class="label">🏖️ Beach Clubs</span><span class="amount">655</span></div>
+    <div class="budget-item"><span class="label">💆 المساج ×5</span><span class="amount">275</span></div>
+    <div class="budget-item"><span class="label">🍽️ الأكل والكافيهات</span><span class="amount">1,000</span></div>
+    <div class="budget-item"><span class="label">🚗 التنقلات</span><span class="amount">450</span></div>
+    <div class="budget-item"><span class="label">🛍️ Shopping</span><span class="amount">200</span></div>
+    <div class="budget-item"><span class="label">🎢 Waterbom (تعديل)</span><span class="amount">+190</span></div>
+    <div class="budget-total"><span class="label">الإجمالي المتوقع</span><span class="amount">5,500–5,700 ر</span></div>
+  </div>
+</div>
+
+<div class="sticky-bar">
+  <button class="filter-btn active" onclick="filterDays('all',this)">🌴 الكل</button>
+  <button class="filter-btn" onclick="filterDays('ubud',this)">🌿 Ubud</button>
+  <button class="filter-btn" onclick="filterDays('uluwatu',this)">🌊 Uluwatu</button>
+  <button class="filter-btn" onclick="filterDays('canggu',this)">🏄 Canggu</button>
+</div>
+
+<div class="days-container">
+
+<!-- DAY 1 -->
+<div class="day-card ubud" data-region="ubud">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">01</span>
+      <div class="day-info">
+        <div class="day-date">30 MAY — THURSDAY</div>
+        <div class="day-title">الوصول إلى Ubud ✈️</div>
+      </div>
+    </div>
+    <span class="day-cost">~235 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">✈️</div>
+      <div class="act-content">
+        <div class="act-name">الوصول — Ngurah Rai Airport</div>
+        <a class="map-link" href="https://maps.google.com/?q=Ngurah+Rai+International+Airport" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">💵</div>
+      <div class="act-content">
+        <div class="act-name">سحب كاش + شريحة</div>
+        <div class="act-sub">اسحب كاش كافي من البداية، الصرافات داخل المطار أو خارجه</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🚗</div>
+      <div class="act-content">
+        <div class="act-name">Grab → Ubud</div>
+        <div class="act-sub">~90 دقيقة من المطار</div>
+      </div>
+      <span class="act-price">~35 ر</span>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🍽️</div>
+      <div class="act-content">
+        <div class="act-name">عشاء — Tis Cafe</div>
+        <div class="act-sub">مطعم محلي مريح، إطلالة على الغابة</div>
+        <a class="map-link" href="https://maps.google.com/?q=Tis+Cafe+Bali" target="_blank">📍 خريطة</a>
+      </div>
+      <span class="act-price">~25 ر</span>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 2 -->
+<div class="day-card ubud" data-region="ubud">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">02</span>
+      <div class="day-info">
+        <div class="day-date">31 MAY — FRIDAY</div>
+        <div class="day-title">شلال + مساج 💆</div>
+      </div>
+    </div>
+    <span class="day-cost">~165 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">☕</div>
+      <div class="act-content"><div class="act-name">فطور</div></div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">💧</div>
+      <div class="act-content">
+        <div class="act-name">Tegenungan Waterfall</div>
+        <div class="act-sub">أقرب شلال من أوبود | افضل وقت: 7 صباحاً قبل الازدحام</div>
+        <a class="map-link" href="https://maps.google.com/?q=Tegenungan+Waterfall+Bali" target="_blank">📍 خريطة</a>
+      </div>
+      <span class="act-price">~10 ر</span>
+    </div>
+    <div class="note">⚡ السعر المعدّل: 20,000 IDR/شخص = ~10 ريال لشخصين (كان 15)</div>
+    <div class="activity">
+      <div class="act-icon">💆</div>
+      <div class="act-content">
+        <div class="act-name">مساج #1 — Karsa Spa</div>
+        <div class="act-sub">من أفضل سبا في أوبود، احجز مسبقاً</div>
+        <a class="map-link" href="https://maps.google.com/?q=Karsa+Spa+Ubud" target="_blank">📍 خريطة</a>
+      </div>
+      <span class="act-price">~55 ر</span>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🍽️</div>
+      <div class="act-content"><div class="act-name">عشاء</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 3 -->
+<div class="day-card ubud" data-region="ubud">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">03</span>
+      <div class="day-info">
+        <div class="day-date">1 JUNE — SATURDAY</div>
+        <div class="day-title">Rafting Day 🚣</div>
+      </div>
+    </div>
+    <span class="day-cost">~270 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">☕</div>
+      <div class="act-content"><div class="act-name">فطور مبكر</div></div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🚣</div>
+      <div class="act-content">
+        <div class="act-name">BMW Rafting — Telaga Waja River</div>
+        <div class="act-sub">~2.5 ساعة رافتينج + غداء بوفيه + معدات | ⚠️ بعيد ~2 ساعة من أوبود، ابدأ مبكراً</div>
+        <a class="map-link" href="https://www.bmwrafting.com" target="_blank">🌐 الموقع</a>
+      </div>
+      <span class="act-price">~110 ر</span>
+    </div>
+    <div class="note">⚡ السعر المعدّل: ~395,000 IDR/شخص شامل الغداء ≈ 110 ريال (كان 120)</div>
+    <div class="activity">
+      <div class="act-icon">💧</div>
+      <div class="act-content">
+        <div class="act-name">Kanto Lampo Waterfall</div>
+        <div class="act-sub">شلال رائع للصور، في الطريق</div>
+        <a class="map-link" href="https://maps.google.com/?q=Kanto+Lampo+Waterfall" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">☕</div>
+      <div class="act-content">
+        <div class="act-name">قهوة — RÜSTERS Bali</div>
+        <div class="act-sub">كافيه بإطلالة على حقول الأرز</div>
+        <a class="map-link" href="https://maps.google.com/?q=Rusters+Bali" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 4 -->
+<div class="day-card ubud" data-region="ubud">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">04</span>
+      <div class="day-info">
+        <div class="day-date">2 JUNE — SUNDAY</div>
+        <div class="day-title">ATV + مساج 🏍️</div>
+      </div>
+    </div>
+    <span class="day-cost">~290 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">☕</div>
+      <div class="act-content"><div class="act-name">فطور</div></div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🏍️</div>
+      <div class="act-content">
+        <div class="act-name">ATV — Kuber Bali Adventure</div>
+        <div class="act-sub">~2 ساعة عبر حقول الأرز والغابات والكهوف</div>
+        <a class="map-link" href="https://kuberbaliadventure.com" target="_blank">🌐 الموقع</a>
+      </div>
+      <span class="act-price">~130 ر</span>
+    </div>
+    <div class="activity">
+      <div class="act-icon">💧</div>
+      <div class="act-content">
+        <div class="act-name">Tukad Cepung Waterfall</div>
+        <div class="act-sub">شلال داخل كهف مع أشعة شمس ساحرة، فريد من نوعه</div>
+        <a class="map-link" href="https://maps.google.com/?q=Tukad+Cepung+Waterfall" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">💆</div>
+      <div class="act-content">
+        <div class="act-name">مساج #2 — Jaens Spa</div>
+        <div class="act-sub">من أعلى المساجات تقييماً في أوبود</div>
+        <a class="map-link" href="https://maps.google.com/?q=Jaens+Spa+Ubud" target="_blank">📍 خريطة</a>
+      </div>
+      <span class="act-price">~55 ر</span>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 5 -->
+<div class="day-card ubud" data-region="ubud">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">05</span>
+      <div class="day-info">
+        <div class="day-date">3 JUNE — MONDAY</div>
+        <div class="day-title">خواتم فضة + انتقال Uluwatu 💍</div>
+      </div>
+    </div>
+    <span class="day-cost">~255 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">🏠</div>
+      <div class="act-content"><div class="act-name">Check-out Airbnb Ubud</div></div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">💍</div>
+      <div class="act-content">
+        <div class="act-name">Ubud Silver Class — صناعة خواتم</div>
+        <div class="act-sub">~2 ساعة، تجربة فريدة وهدية دائمة</div>
+        <a class="map-link" href="https://ubudsilverclass.com" target="_blank">🌐 الموقع</a>
+      </div>
+      <span class="act-price">~150 ر</span>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🚗</div>
+      <div class="act-content">
+        <div class="act-name">Grab → Uluwatu</div>
+        <div class="act-sub">~90–120 دقيقة</div>
+      </div>
+      <span class="act-price">~30 ر</span>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🏠</div>
+      <div class="act-content"><div class="act-name">Check-in Uluwatu</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 6 -->
+<div class="day-card uluwatu" data-region="uluwatu">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">06</span>
+      <div class="day-info">
+        <div class="day-date">4 JUNE — WEDNESDAY</div>
+        <div class="day-title">Melasti Beach + Ulu Cliffhouse 🌅</div>
+      </div>
+    </div>
+    <span class="day-cost">~400 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">🏖️</div>
+      <div class="act-content">
+        <div class="act-name">Melasti Beach</div>
+        <div class="act-sub">أجمل شاطئ في Uluwatu، صباحاً يكون هادئاً</div>
+        <a class="map-link" href="https://maps.google.com/?q=Melasti+Beach" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">💆</div>
+      <div class="act-content">
+        <div class="act-name">مساج #3 — Spring Spa</div>
+        <div class="act-sub">سبا هادئ في قلب أولوواتو</div>
+        <a class="map-link" href="https://maps.google.com/?q=Spring+Spa+Bali" target="_blank">📍 خريطة</a>
+      </div>
+      <span class="act-price">~55 ر</span>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🌅</div>
+      <div class="act-content">
+        <div class="act-name">Ulu Cliffhouse — Sunset</div>
+        <div class="act-sub">لا رسوم دخول | Daybed يوم أربعاء = 700K IDR حد أدنى يُحسب من الأكل والشرب</div>
+        <a class="map-link" href="https://maps.google.com/?q=Ulu+Cliffhouse" target="_blank">📍 خريطة</a>
+      </div>
+      <span class="act-price">~245 ر</span>
+    </div>
+    <div class="note">⚡ لا رسوم دخول. Daybed يوم أربعاء = 700,000 IDR حد أدنى محسوب من الأكل والشرب. خُفّض من 300 إلى 245 ر.</div>
+  </div>
+</div>
+
+<!-- DAY 7 -->
+<div class="day-card uluwatu" data-region="uluwatu">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">07</span>
+      <div class="day-info">
+        <div class="day-date">5 JUNE — THURSDAY</div>
+        <div class="day-title">Pandawa + Single Fin Sunset 🌊</div>
+      </div>
+    </div>
+    <span class="day-cost">~220 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">🏖️</div>
+      <div class="act-content">
+        <div class="act-name">Pandawa Beach</div>
+        <div class="act-sub">شاطئ بين الصخور، مياه هادئة</div>
+        <a class="map-link" href="https://maps.google.com/?q=Pandawa+Beach" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🌅</div>
+      <div class="act-content">
+        <div class="act-name">Single Fin — Sunset</div>
+        <div class="act-sub">لا رسوم دخول | وصّل مبكراً قبل الغروب | يوم خميس = هادئ نسبياً</div>
+        <a class="map-link" href="https://maps.google.com/?q=Single+Fin+Bali" target="_blank">📍 خريطة</a>
+      </div>
+      <span class="act-price">~120 ر</span>
+    </div>
+    <div class="note">✅ لا رسوم دخول. مقاعد عادية بدون حد أدنى. Daybed اختياري ~130–180 ر للسرير.</div>
+  </div>
+</div>
+
+<!-- DAY 8 -->
+<div class="day-card travel" data-region="canggu">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">08</span>
+      <div class="day-info">
+        <div class="day-date">6 JUNE — FRIDAY</div>
+        <div class="day-title">Dreamland + انتقال Canggu 🚗</div>
+      </div>
+    </div>
+    <span class="day-cost">~190 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">🏠</div>
+      <div class="act-content"><div class="act-name">Check-out Uluwatu</div></div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🏖️</div>
+      <div class="act-content">
+        <div class="act-name">Dreamland Beach</div>
+        <div class="act-sub">شاطئ جميل قبل الانتقال، صباحية خفيفة</div>
+        <a class="map-link" href="https://maps.google.com/?q=Dreamland+Beach" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🚗</div>
+      <div class="act-content">
+        <div class="act-name">Grab → Canggu</div>
+        <div class="act-sub">~60–80 دقيقة</div>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🏠</div>
+      <div class="act-content"><div class="act-name">Check-in Canggu</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 9 -->
+<div class="day-card canggu" data-region="canggu">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">09</span>
+      <div class="day-info">
+        <div class="day-date">8 JUNE — SUNDAY</div>
+        <div class="day-title">La Brisa Day ☀️</div>
+      </div>
+    </div>
+    <span class="day-cost">~220 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">☕</div>
+      <div class="act-content">
+        <div class="act-name">قهوة — Titik Temu Coffee</div>
+        <div class="act-sub">أجواء هادئة ومريحة</div>
+        <a class="map-link" href="https://maps.google.com/?q=Titik+Temu+Coffee" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🍽️</div>
+      <div class="act-content">
+        <div class="act-name">غداء — Pison Coffee</div>
+        <div class="act-sub">موسيقى لايف بالليل، طعام ممتاز</div>
+        <a class="map-link" href="https://maps.google.com/?q=Pison+Canggu" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">💆</div>
+      <div class="act-content">
+        <div class="act-name">مساج #4 — Therapy Canggu</div>
+        <div class="act-sub">سبا عصري وهادئ في Canggu</div>
+        <a class="map-link" href="https://maps.google.com/?q=Therapy+Canggu" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🌅</div>
+      <div class="act-content">
+        <div class="act-name">La Brisa Bali — Sunset</div>
+        <div class="act-sub">بيتش كلوب بوهيمي، أجواء ممتازة وقت الغروب</div>
+        <a class="map-link" href="https://maps.google.com/?q=La+Brisa+Bali" target="_blank">📍 خريطة</a>
+      </div>
+      <span class="act-price">~105 ر</span>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 10 -->
+<div class="day-card canggu" data-region="canggu">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">10</span>
+      <div class="day-info">
+        <div class="day-date">9 JUNE — MONDAY</div>
+        <div class="day-title">FINNS Day 🏄</div>
+      </div>
+    </div>
+    <span class="day-cost">~320 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">🥞</div>
+      <div class="act-content">
+        <div class="act-name">برنش — Milk & Madu</div>
+        <div class="act-sub">برنش ممتاز بالقرب من الشاطئ</div>
+        <a class="map-link" href="https://maps.google.com/?q=Milk+and+Madu+Canggu" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🏖️</div>
+      <div class="act-content">
+        <div class="act-name">FINNS Beach Club</div>
+        <div class="act-sub">دخول مجاني 100% | وصول قبل 2PM للحصول على خصم 50% على الـ Daybed | احجز أونلاين مسبقاً</div>
+        <a class="map-link" href="https://finnsbeachclub.com" target="_blank">🌐 الموقع</a>
+      </div>
+      <span class="act-price">~220 ر</span>
+    </div>
+    <div class="note">✅ لا رسوم دخول إطلاقاً. التقدير يشمل الأكل والشرب طوال اليوم + Daybed.</div>
+  </div>
+</div>
+
+<!-- DAY 11 -->
+<div class="day-card canggu" data-region="canggu">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">11</span>
+      <div class="day-info">
+        <div class="day-date">10 JUNE — TUESDAY</div>
+        <div class="day-title">Waterbom + Shopping 🎢</div>
+      </div>
+    </div>
+    <span class="day-cost">~470 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">🎢</div>
+      <div class="act-content">
+        <div class="act-name">Waterbom Bali</div>
+        <div class="act-sub">#1 حديقة مائية في آسيا | احجز أونلاين لتوفير ~20% | ابدأ الساعة 9 صباحاً</div>
+        <a class="map-link" href="https://www.waterbom-bali.com" target="_blank">🌐 الموقع</a>
+      </div>
+      <span class="act-price">~310 ر</span>
+    </div>
+    <div class="note">⚠️ السعر الفعلي ~595,000 IDR/شخص = ~310 ريال لشخصين (كان مقدراً 120 ر). الفرق +190 ريال.</div>
+    <div class="activity">
+      <div class="act-icon">🛍️</div>
+      <div class="act-content">
+        <div class="act-name">Shopping — Beachwalk Shopping Center</div>
+        <div class="act-sub">مول على البحر، قريب من Waterbom</div>
+        <a class="map-link" href="https://maps.google.com/?q=Beachwalk+Shopping+Center" target="_blank">📍 خريطة</a>
+      </div>
+      <span class="act-price">~160 ر</span>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 12 -->
+<div class="day-card canggu" data-region="canggu">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-left">
+      <span class="day-num">12</span>
+      <div class="day-info">
+        <div class="day-date">11 JUNE — WEDNESDAY</div>
+        <div class="day-title">يوم الراحة + المطار 🛫</div>
+      </div>
+    </div>
+    <span class="day-cost">~170 ر</span>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="day-body">
+    <div class="activity">
+      <div class="act-icon">💆</div>
+      <div class="act-content">
+        <div class="act-name">مساج #5 — AMO Spa Bali</div>
+        <div class="act-sub">سبا وبركة سباحة وساونا، تجربة كاملة</div>
+        <a class="map-link" href="https://maps.google.com/?q=AMO+Spa+Canggu" target="_blank">📍 خريطة</a>
+      </div>
+      <span class="act-price">~55 ر</span>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🏖️</div>
+      <div class="act-content">
+        <div class="act-name">Batu Bolong Beach</div>
+        <div class="act-sub">آخر جلسة على الشاطئ في Canggu</div>
+        <a class="map-link" href="https://maps.google.com/?q=Batu+Bolong+Beach" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">🍽️</div>
+      <div class="act-content">
+        <div class="act-name">عشاء — Penny Lane</div>
+        <div class="act-sub">آخر عشاء في بالي، أجواء رائعة</div>
+        <a class="map-link" href="https://maps.google.com/?q=Penny+Lane+Bali" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+    <div class="activity">
+      <div class="act-icon">✈️</div>
+      <div class="act-content">
+        <div class="act-name">Grab → Ngurah Rai Airport</div>
+        <div class="act-sub">خذ وقتاً كافياً، حركة المرور في بالي لا تُتوقع</div>
+        <a class="map-link" href="https://maps.google.com/?q=Ngurah+Rai+International+Airport" target="_blank">📍 خريطة</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function toggleDay(header) {
+  header.closest('.day-card').classList.toggle('open');
+}
+function filterDays(region, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.day-card').forEach(card => {
+    card.style.display = (region === 'all' || card.dataset.region === region) ? '' : 'none';
+  });
+}
+document.querySelector('.day-card').classList.add('open');
+</script>
+</body>
+</html>
